@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31912.275
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OneNoteExport", "OneNoteExport\OneNoteExport.csproj", "{EAC895B8-04F3-4F6B-84FE-01BE52F2E918}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EAC895B8-04F3-4F6B-84FE-01BE52F2E918}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAC895B8-04F3-4F6B-84FE-01BE52F2E918}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAC895B8-04F3-4F6B-84FE-01BE52F2E918}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAC895B8-04F3-4F6B-84FE-01BE52F2E918}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {25AC0468-D962-43A8-9A69-A23D830E0785}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/cseguenot
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = OneNoteExport\\OneNoteExport.csproj
+		SccProjectName1 = OneNoteExport
+		SccLocalPath1 = OneNoteExport
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="OneNoteExport.View.UCExportPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:OneNoteExport.View"
+				 xmlns:sys="clr-namespace:System;assembly=mscorlib"				 
+				 xmlns:vm="clr-namespace:OneNoteExport.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="350" d:DesignWidth="600">
+	<UserControl.DataContext>
+		<vm:VMExportPage/>
+	</UserControl.DataContext>
+	<UserControl.Resources>
+		<vm:BoolToVisibilityConverter x:Key="VisibilityConverter"/>
+	</UserControl.Resources>
+
+	<DockPanel Margin="5">
+		<!--Chemin du dossier d'exportation-->
+		<TextBlock DockPanel.Dock="Top" Margin="5,1">
+				Chemin complet du dossier d'exportation (existant)
+				<TextBlock Text="ℹ" Foreground="RoyalBlue" FontSize="15" Cursor="Help">
+				<TextBlock.ToolTip>
+					<ToolTip>La page et ses images seront exportées dans ce dossier</ToolTip>
+				</TextBlock.ToolTip>
+				</TextBlock>
+			</TextBlock>
+		<TextBox DockPanel.Dock="Top" Text="{Binding ExportDir}"/>
+
+		<!--Id de la page -->
+		<Label DockPanel.Dock="Top">
+			ID de la page OneNote à exporter
+		</Label>
+		<TextBox DockPanel.Dock="Top" Text="{Binding PageId}"/>
+
+		<!--Bouton-->
+		<Button DockPanel.Dock="Top" Width="200" Command="{Binding Path=CmdExport}">
+			Exporter la page
+		</Button>
+
+		<!-- Résultat -->
+		<Grid>
+			<!--Le panneau de résultat n'est visible qu'à la fin de l'exportation et masquable par clic sur un bouton-->
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+				<StackPanel.Visibility>
+					<Binding Path="Success" TargetNullValue="Hidden" Converter="{StaticResource VisibilityConverter}"/>
+				</StackPanel.Visibility>
+				<TextBlock Style="{StaticResource tbStyleMessage}">
+					Page exportée avec succès !
+				</TextBlock>
+				<Button Command="{Binding CmdResetResult}" Style="{StaticResource btnCheckStyle}">X</Button>
+			</StackPanel>
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+				<StackPanel.Visibility>
+					<Binding Path="Success" TargetNullValue="Hidden"
+								Converter="{StaticResource VisibilityConverter}" ConverterParameter="Reverse"/>
+				</StackPanel.Visibility>
+				<TextBlock Style="{StaticResource tbStyleMessage}" Foreground="Red">
+					La page n'existe pas ou n'est pas valide !
+				</TextBlock>
+				<Button Command="{Binding CmdResetResult}" Style="{StaticResource btnCheckStyle}">✓</Button>
+			</StackPanel>
+		</Grid>
+	</DockPanel>
+</UserControl>
