@@ -29,7 +29,7 @@
 
 		<!--Id de la page -->
 		<Label DockPanel.Dock="Top">
-			ID de la page OneNote à exporter
+			ID de la page OneNote à exporter (obtenu avec Onetastic par exemple)
 		</Label>
 		<TextBox DockPanel.Dock="Top" Text="{Binding PageId}"/>
 

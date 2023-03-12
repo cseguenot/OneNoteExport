@@ -177,7 +177,7 @@ namespace OneNoteExport.Model
 				return ElementKinds.Code;
 			}
 
-			writer.NewLine = "<br>";
+			writer.NewLine = " ";
 			// On construit la première ligne du tableau
 			RowToMarkdown(tbl.Rows[0], writer);
 

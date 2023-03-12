@@ -15,7 +15,6 @@ namespace OneNoteExport.ViewModel
 	{
 		private OneNoteDAL _dal;
 		private Stopwatch _stopwatch;
-		private const string EXPORT_DIR_PATH = @"D:\csegu\Temp\ExportOneNote\";
 
 		#region Propriétés
 
@@ -76,7 +75,7 @@ namespace OneNoteExport.ViewModel
 		{
 			_dal = new OneNoteDAL();
 			_stopwatch = new Stopwatch();
-			_exportDir = EXPORT_DIR_PATH;
+			_exportDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
 			MyNotebooks = _dal.GetNotebooks();
 			CmdExport = new RelayCommand<Notebook>(ExportNotebook);

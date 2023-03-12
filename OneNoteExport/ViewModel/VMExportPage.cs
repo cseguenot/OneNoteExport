@@ -13,7 +13,6 @@ namespace OneNoteExport.ViewModel
 	public class VMExportPage : ValidatableBase
 	{
 		private OneNoteDAL _dal;
-		private const string EXPORT_DIR_PATH = @"D:\csegu\Temp\ExportOneNote\";
 
 		// Dossier général d'exportation
 		private string _exportDir;
@@ -57,8 +56,8 @@ namespace OneNoteExport.ViewModel
 		// Constructeur
 		public VMExportPage()
 		{
-			_exportDir = EXPORT_DIR_PATH;
-			_pageId = "{5D826860-DBD7-0E19-105D-77F83BE72658}{1}{E19516229484669365557320178350932260101162811}";
+			_exportDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+			_pageId = string.Empty;
 			_dal = new OneNoteDAL();
 			CmdExport = new RelayCommand<object>(o => ExportPage());
 			CmdResetResult = new RelayCommand<object>(o => Success = null);
