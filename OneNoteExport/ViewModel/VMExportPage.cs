@@ -1,42 +1,24 @@
-﻿using OneNoteExport.Model;
+﻿using Microsoft.Office.Interop.OneNote;
+using OneNoteExport.Model;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.InteropServices;
 using System.Windows.Input;
 
 namespace OneNoteExport.ViewModel
 {
 	public class VMExportPage : ValidatableBase
 	{
-		private OneNoteDAL _dal;
-
-		// Dossier général d'exportation
-		private string _exportDir;
+		private string _pageName;
 		[Required]
-		public string ExportDir
+		public string PageName
 		{
-			get { return _exportDir; }
+			get { return _pageName; }
 			set
 			{
 				ValidateProperty(value);
-				_exportDir = value;
-			}
-		}
-
-		// Id de la page
-		private string _pageId;
-		[Required]
-		public string PageId
-		{
-			get { return _pageId; }
-			set
-			{
-				ValidateProperty(value);
-				_pageId = value;
+				_pageName = value;
 			}
 		}
 
@@ -48,6 +30,13 @@ namespace OneNoteExport.ViewModel
 			set { SetProperty(ref _success, value); }
 		}
 
+		private string _errorMessage;
+		public string ErrorMessage
+		{
+			get { return _errorMessage; }
+			set { SetProperty(ref _errorMessage, value); }
+		}
+
 
 		// Commande
 		public ICommand CmdExport { get; }
@@ -56,9 +45,8 @@ namespace OneNoteExport.ViewModel
 		// Constructeur
 		public VMExportPage()
 		{
-			_exportDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-			_pageId = string.Empty;
-			_dal = new OneNoteDAL();
+			_pageName = string.Empty;
+			_errorMessage = string.Empty;
 			CmdExport = new RelayCommand<object>(o => ExportPage());
 			CmdResetResult = new RelayCommand<object>(o => Success = null);
 		}
@@ -66,13 +54,31 @@ namespace OneNoteExport.ViewModel
 		private void ExportPage()
 		{
 			ValidateAll();
+			Application oneNoteApp = new();
+			string exportDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "OneNoteExport");
 
-			// Crée un sous-dossier pour les images
-			// (pour respecter la même arborescence que dans une exportation de bloc-note complet)
-			Directory.CreateDirectory(Path.Combine(ExportDir, OneNoteDAL.IMG_DIR_NAME));
+			try
+			{
+				// Récupère les infos de la page nécessaires à son exportation
+				PageInfos infos = OneNoteDAL.GetPageInfosFromTitle(oneNoteApp, PageName);
+				
+				// Exporte le contenu de la page
+				OneNoteDAL.ExportPage(oneNoteApp, exportDir, infos);
 
-			Success = _dal.ExportPage(PageId, ExportDir);
+				Success = true;
+			}
+			catch (ArgumentException)
+			{
+				ErrorMessage = "Page introuvable.";
+				Success = false;
+			}
+			catch (Exception)
+			{
+				ErrorMessage = "Cette page n'a pas pu être exportée correctement.";
+				Success = false;
+			}
+
+			Marshal.FinalReleaseComObject(oneNoteApp);
 		}
-
 	}
 }

@@ -1,11 +1,9 @@
-﻿using OneNoteExport.Model;
+﻿using Microsoft.Office.Interop.OneNote;
+using OneNoteExport.Model;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
+using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -13,25 +11,12 @@ namespace OneNoteExport.ViewModel
 {
 	public class VMExportNotebooks : ValidatableBase
 	{
-		private OneNoteDAL _dal;
 		private Stopwatch _stopwatch;
+		private string _exportDir;
 
 		#region Propriétés
 
-		public Notebook[]? MyNotebooks { get; }
-
-		// Dossier général d'exportation
-		private string _exportDir;
-		[ExistingDirectory]
-		public string ExportDir
-		{
-			get { return _exportDir; }
-			set
-			{
-				ValidateProperty(value);
-				_exportDir = value;
-			}
-		}
+		public Notebook[]? AllNotebooks { get; }
 
 		// Indique si l'exportation est en cours
 		private bool? _workInProgress;
@@ -57,6 +42,14 @@ namespace OneNoteExport.ViewModel
 			private set { SetProperty(ref _exportedPagesCount, value); }
 		}
 
+		// Nombre 'erreurs's
+		private int _errorsCount;
+		public int ErrorsCount
+		{
+			get { return _errorsCount; }
+			private set { SetProperty(ref _errorsCount, value); }
+		}
+
 		// Nombre de sections exportées
 		private int _exportedSectionsCount;
 		public int ExportedSectionsCount
@@ -73,11 +66,13 @@ namespace OneNoteExport.ViewModel
 		// Constructeur
 		public VMExportNotebooks()
 		{
-			_dal = new OneNoteDAL();
-			_stopwatch = new Stopwatch();
-			_exportDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+			Application oneNoteApp = new();
+			AllNotebooks = OneNoteDAL.GetNotebooks(oneNoteApp);
+			Marshal.FinalReleaseComObject(oneNoteApp);
 
-			MyNotebooks = _dal.GetNotebooks();
+			_stopwatch = new Stopwatch();
+			_exportDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "OneNoteExport");
+
 			CmdExport = new RelayCommand<Notebook>(ExportNotebook);
 			CmdResetProgress = new RelayCommand<object>(o => WorkInProgress = null);
 		}
@@ -85,7 +80,7 @@ namespace OneNoteExport.ViewModel
 		// Méthodes privées
 		private void ExportNotebook(Notebook notebook)
 		{
-			ValidateAll();
+			//ValidateAll();			
 
 			SetProgressStatus(true);
 			Task.Factory.StartNew(() => Export(notebook))
@@ -114,22 +109,27 @@ namespace OneNoteExport.ViewModel
 
 		private void Export(Notebook notebook)
 		{
+			Application oneNoteApp = new();
+
 			if (notebook != null)
 			{
 				ExportSingleNotebook(notebook);
 			}
-			else if (MyNotebooks != null)
+			else if (AllNotebooks != null)
 			{
-				foreach (var nb in MyNotebooks)
+				foreach (var nb in AllNotebooks)
 					ExportSingleNotebook(nb);
 			}
 
+			Marshal.FinalReleaseComObject(oneNoteApp);
+
 			void ExportSingleNotebook(Notebook notebook)
 			{
-				int sectionsCnt, pagesCnt;
-				(sectionsCnt, pagesCnt) = _dal.ExportNotebook(notebook.ID, ExportDir);
+				int sectionsCnt, exportedCnt, errorsCnt;
+				(sectionsCnt, exportedCnt, errorsCnt) = OneNoteDAL.ExportNotebook(oneNoteApp, notebook.ID, _exportDir);
 				ExportedSectionsCount += sectionsCnt;
-				ExportedPagesCount += pagesCnt;
+				ExportedPagesCount += exportedCnt;
+				ErrorsCount += errorsCnt;
 			}
 		}
 	}

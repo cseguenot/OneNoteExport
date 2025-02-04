@@ -6,17 +6,23 @@
         xmlns:local="clr-namespace:OneNoteExport.View"
 		  xmlns:vm="clr-namespace:OneNoteExport.ViewModel"
         mc:Ignorable="d"
-        Title="OneNote Export" Height="400" Width="620">
+        Title="OneNote Export" Height="600" Width="730">
 	<DockPanel>
-		<TextBlock DockPanel.Dock="Top" Text="Exporter du contenu OneNote en Markdown"
-					  FontSize="20" TextAlignment="Center" Margin="0,15" />		
+		<TextBlock DockPanel.Dock="Top" Margin="15" FontSize="14" TextWrapping="Wrap">
+			Exportez une page, un bloc-notes ou l'ensemble des blocs-notes OneNote en Markdown dans le dossier Mes Documents\OneNoteExport.
+		</TextBlock>
+		<StatusBar DockPanel.Dock="Bottom">
+			<StatusBarItem>
+				<TextBlock>Copyright 2025 - Cyril Seguenot (bureautique-efficace.com)</TextBlock>
+			</StatusBarItem>
+		</StatusBar>
 		<TabControl>
-			<TabItem Header="📁 Exporter des bloc-notes">
+			<TabItem Header="📁 Exporter des blocs-notes" FontSize="14">
 				<local:UCExportNotebooks/>
 			</TabItem>
-			<TabItem Header="🗎 Exporter une page">
+			<TabItem Header="🗎 Exporter une page" FontSize="14">
 				<local:UCExportPage/>
-			</TabItem>			
+			</TabItem>
 		</TabControl>
 	</DockPanel>
 </Window>

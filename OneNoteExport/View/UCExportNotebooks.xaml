@@ -6,12 +6,13 @@
              xmlns:local="clr-namespace:OneNoteExport.View"
 				 xmlns:vm="clr-namespace:OneNoteExport.ViewModel"
              mc:Ignorable="d" 
-             d:DesignHeight="350" d:DesignWidth="680">
+             d:DesignHeight="500" d:DesignWidth="730">
 	<UserControl.DataContext>
 		<vm:VMExportNotebooks/>
 	</UserControl.DataContext>
 	<UserControl.Resources>
-		<vm:BoolToVisibilityConverter x:Key="VisibilityConverter"/>
+		<vm:BoolToVisibilityConverter x:Key="BoolVisibilityConverter"/>
+		<vm:IntegerToVisibilityConverter x:Key="IntVisibilityConverter"/>
 		<vm:BoolToCursorConverter x:Key="CursorConverter"/>
 	</UserControl.Resources>
 
@@ -21,26 +22,19 @@
 	</UserControl.Cursor>
 
 	<DockPanel  Margin="5">
-		<Label DockPanel.Dock="Top" Content="Blocs-notes OneNote"/>
-		<ListBox DockPanel.Dock="Left" x:Name="lbNotebooks" Width="150" SelectedIndex="0"
-				ItemsSource="{Binding Path=MyNotebooks}" DisplayMemberPath="name">
+		<Label DockPanel.Dock="Top" Content="Blocs-notes OneNote" FontWeight="SemiBold"/>
+		<ListBox DockPanel.Dock="Left" x:Name="lbNotebooks" Width="220" SelectedIndex="0"
+				ItemsSource="{Binding Path=AllNotebooks}" DisplayMemberPath="name">
 		</ListBox>
 
 		<DockPanel Margin="5,0">
-			<!--Chemin du dossier d'exportation-->
-			<TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,3">
-				Chemin complet du dossier général d'exportation (existant)
-				<TextBlock Text="ℹ" Foreground="RoyalBlue" FontSize="15" Cursor="Help">
-					<TextBlock.ToolTip>
-						<ToolTip>Un sous-dossier sera créé automatiquement pour chaque bloc-notes exporté</ToolTip>
-					</TextBlock.ToolTip>
-				</TextBlock>
+			<TextBlock DockPanel.Dock="Top" Foreground="RoyalBlue" FontSize="13" TextWrapping="Wrap">
+				ℹ Un sous-dossier sera créé automatiquement pour chaque bloc-notes, groupe et section exporté.
 			</TextBlock>
-			<TextBox DockPanel.Dock="Top" Text="{Binding ExportDir}"/>
 
 			<!--Boutons-->
-			<StackPanel Orientation="Horizontal" DockPanel.Dock="Top" >
-				<Button Content="Exporter le bloc-notes sélectionné" Width="200"
+			<StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0 10">
+				<Button Content="Exporter le bloc-notes sélectionné" Width="230"
 				  Command="{Binding Path=CmdExport}"
 				  CommandParameter="{Binding ElementName=lbNotebooks, Path=SelectedItem}">
 				</Button>
@@ -51,24 +45,32 @@
 
 			<!-- Résultat -->
 			<Grid>
-				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-					<!--Le panneau n'est visible qu'à la fin de l'exportation et masquable par clic sur un bouton--> 
+				<StackPanel HorizontalAlignment="Left" Margin="0 10">
+					<!--Le panneau n'est visible qu'à la fin de l'exportation et masquable par clic sur un bouton-->
 					<StackPanel.Visibility>
 						<Binding Path="WorkInProgress" TargetNullValue="Hidden"
-									Converter="{StaticResource VisibilityConverter}" ConverterParameter="Reverse"/>
+									Converter="{StaticResource BoolVisibilityConverter}" ConverterParameter="Reverse"/>
 					</StackPanel.Visibility>
-					<TextBlock Style="{StaticResource tbStyleMessage}">
+					<TextBlock Style="{StaticResource tbStyleMessage}" Foreground="ForestGreen">
 						<TextBlock.Text>
-							<MultiBinding StringFormat="{}{0} pages exportées dans {1} sections en {2:N1}s">
+							<MultiBinding StringFormat="{}{0} pages exportées dans {1} sections en {2:N1} s.">
 								<MultiBinding.Bindings>
 									<Binding Path="ExportedPagesCount"/>
 									<Binding Path="ExportedSectionsCount"/>
 									<Binding Path="ExecutionTime"/>
+									<Binding Path="ErrorsCount"/>
 								</MultiBinding.Bindings>
 							</MultiBinding>
 						</TextBlock.Text>
 					</TextBlock>
-					<Button Command="{Binding CmdResetProgress}" Style="{StaticResource btnCheckStyle}">X</Button>
+					<TextBlock Style="{StaticResource tbStyleMessage}" Foreground="Red"
+							Text="{Binding ErrorsCount, StringFormat='{}{0} pages non correctement exportées (liste dans le fichier erreurs.log).'}">
+						<TextBlock.Visibility>
+							<Binding Path="ErrorsCount" TargetNullValue="Hidden"
+									Converter="{StaticResource IntVisibilityConverter}" ConverterParameter="Reverse"/>
+						</TextBlock.Visibility>
+					</TextBlock>
+					<Button Command="{Binding CmdResetProgress}" Width="50" Background="WhiteSmoke">OK</Button>
 				</StackPanel>
 
 				<!-- Message d'attente affiché par dessus le résultat pendant l'exportation -->
@@ -76,7 +78,7 @@
 					Exportation en cours. Veuillez patienter...
 					<TextBlock.Visibility>
 						<Binding Path="WorkInProgress" TargetNullValue="Hidden"
-									Converter="{StaticResource VisibilityConverter}"/>
+									Converter="{StaticResource BoolVisibilityConverter}"/>
 					</TextBlock.Visibility>
 				</TextBlock>
 			</Grid>

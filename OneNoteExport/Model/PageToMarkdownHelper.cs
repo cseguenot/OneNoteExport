@@ -55,7 +55,7 @@ namespace OneNoteExport.Model
 			{
 				// Ecrit le cartouche yaml de la page
 				string title = HttpUtility.HtmlDecode((page.Title.OE[0].Items[0] as TextRange).Value);
-				_textWriter.WriteLine($"---\ntitle: \"{title}\"  \nauthor: \"Cyril Seguenot\"  \n---\n");
+				_textWriter.WriteLine($"---\ntitle: {title}\n---\n");
 
 				// Transforme et écrit le contenu complet des elts outline de la page
 				foreach (var po in page.Items)

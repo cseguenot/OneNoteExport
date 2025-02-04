@@ -6,11 +6,8 @@
 	<Application.Resources>
 		<Style x:Key="tbStyleMessage">
 			<Setter Property="TextBlock.Height" Value="30"/>
-			<Setter Property="TextBlock.TextAlignment" Value="Center"/>
 			<Setter Property="TextBlock.FontSize" Value="15"/>
 			<Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
-			<Setter Property="TextBlock.Foreground" Value="ForestGreen"/>
-			<Setter Property="TextBlock.VerticalAlignment" Value="Center"/>
 		</Style>
 
 		<Style TargetType="TextBox">
@@ -36,14 +33,5 @@
 			<Setter Property="Background" Value="AliceBlue"/>
 		</Style>
 
-		<Style x:Key="btnCheckStyle">
-			<Setter Property="Button.Background" Value="Transparent"/>
-			<Setter Property="Button.FontSize" Value="20"/>
-			<Setter Property="Button.BorderThickness" Value="1"/>
-			<Setter Property="Button.Cursor" Value="Hand"/>
-			<Setter Property="Button.Height" Value="27"/>
-			<Setter Property="Button.Margin" Value="5,0,0,7"/>
-			<Setter Property="Button.Padding" Value="5,0"/>
-		</Style>
 	</Application.Resources>
 </Application>

@@ -13,7 +13,7 @@ namespace OneNoteExport.ViewModel
    // Convertisseur de booléen en curseur
    public class BoolToCursorConverter : IValueConverter
    {
-      public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+      public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
       {
          if (value == null) return null;
          bool working = (bool)value;
@@ -29,7 +29,7 @@ namespace OneNoteExport.ViewModel
 
    public class BoolToVisibilityConverter : IValueConverter
    {
-      public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+      public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
       {
          if (value == null) return null;
 
@@ -47,4 +47,25 @@ namespace OneNoteExport.ViewModel
          throw new NotImplementedException();
       }
    }
+
+	public class IntegerToVisibilityConverter : IValueConverter
+	{
+		public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
+		{
+			if (value == null) return null;
+
+			Visibility res = Visibility.Visible;
+
+			bool reverse = (parameter?.ToString() == "Reverse");
+			if (reverse && (int)value <= 0 || !reverse && (int)value > 0)
+				res = Visibility.Hidden;
+
+			return res;
+		}
+
+		public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

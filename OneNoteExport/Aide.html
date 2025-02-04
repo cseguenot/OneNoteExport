@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset='UTF-8'>
+	<meta name='viewport' content='width=device-width initial-scale=1'>
+	<title>Aide OneNoteExport</title>
+	<style>
+		body {
+			font-family: Calibri, Arial;
+			font-size: 1.1rem;
+			max-width: 960px;
+			margin-left: 2rem;
+		}
+
+		h1, h2, h3 {
+			color: blue;
+		}
+	</style>
+</head>
+<body>
+	<h1>Guide d'utilisation de OneNote Export</h1>
+	<p>Cet utilitaire pour Windows 10+ permet d'exporter vos notes OneNote en fichiers Markdown, notamment lorsque vous souhaitez changer de système de gestion de notes.</p>
+	<p>Pour le lancer, double-cliquez sur <strong>OneNoteExport.exe</strong></p>
+	<p>La liste de vos blocs-notes OneNote s'affichera automatiquement dans le premier onglet.</p>
+	<p>Si OneNote est ouvert, la page courante ne pourra pas être exportée. Par conséquent fermez OneNote si vous souhaitez pouvoir exporter l’ensemble des pages.</p>
+	<p>Vous pouvez choisir d’exporter une page, un bloc-notes ou l’ensemble des blocs-notes. L’exportation se fait dans un dossier « OneNoteExport » créé automatiquement à l’intérieur de votre dossier « Mes documents ». </p>
+	<h2 id='exporter-un-ou-plusieurs-blocs-notes'>Exporter un ou plusieurs blocs-notes</h2>
+	<p>Dans l’onglet « Exporter des blocs-notes », sélectionnez un bloc-note dans la liste et cliquez sur le bouton « Exporter le bloc-notes sélectionné » ou bien cliquez simplement sur le bouton « Exporter tous les blocs-notes » pour exporter l’ensemble des blocs-notes.</p>
+	<p>Dans le dossier d'exportation, l’application génèrera une hiérarchie de sous-dossiers correspondant aux blocs-notes, groupes de sections et sections de OneNote. Elle générera également un sous-dossier <strong>_images</strong> dans le dossier de chaque section afin d’y exporter les images incorporées dans les pages de la section.</p>
+	<p>Par exemple, si vous exportez un bloc-notes « Bureautique » contenant un groupe de sections « Microsoft Office », contenant des sections « Word », « Excel » et « PowerPoint », l'arborescence de dossiers suivante sera générée :</p>
+<pre><code>
+Bureautique
+   Microsoft_Office
+      Word
+         _images
+      Excel
+         _images
+      PowerPoint
+         _images
+</code></pre>
+	<p>Chaque page OneNote sera exportée dans un fichier Markdown de même nom que la page, en remplaçant les espaces et caractères invalides par des « _ » dans le nom.</p>
+	<p>Si une page possède des sous-pages, les fichiers Markdown correspondants seront nommés avec le nom de la page parentes + celui de la sous-page afin de ne pas perdre le lien hiérarchique.</p>
+	<p>Si une page contient des fichiers incorporés, seules les images sont exportées (dans le dossier _images le plus proche). Vous devez donc exporter manuellement les fichiers incorporés.</p>
+	<h2 id='exporter-une-page-unique'>Exporter une page unique</h2>
+	<p>Si certaines pages de vos blocs-notes n’ont pas été exportées correctement, vous pouvez tenter de les modifier dans OneNote, puis de les exporter à nouveau individuellement, sans avoir à réexporter l’ensemble du bloc-notes.</p>
+	<p>Pour cela, dans l’onglet « Exporter une page », saisissez le nom de la page à exporter tel qu’il apparaît dans OneNote, puis cliquez sur le bouton d’exportation.</p>
+	<p>Le fichier Markdown et les éventuelles images associées seront générés au même emplacement que lors de l'exportation d'un bloc-notes complet, en respectant la hiérarchie de dossiers.</p>
+	<h2 id='limitations'>Limitations </h2>
+	<p>Un fichier Markdown ne peux pas retranscrire la structure d’une page OneNote complexe. C’est pourquoi les pages trop complexes ne sont que partiellement ou pas du tout exportées. Par exemple, les blocs imbriqués et les images placées dans des tableaux ne sont pas exportés. L'exportation d'une page s'arrête au premier élément non exportable.</p>
+	<p>Les pages dont le contenu n’a pas pu être exporté correctement sont listées dans un fichier <strong>erreurs.txt</strong> généré automatiquement à la racine du dossier d’exportation.</p>
+	<p>L'utilitaire ne gère qu'un seul niveau de groupes de sections. Les groupes imbriqués ne sont pas exportés.</p>
+	<h2 id='en-cas-de-problème'>En cas de problème</h2>
+	<p>En cas de plante de l’application (ce qui ne devrait pas arriver), vérifiez dans le gestionnaire des tâches de Windows qu’il ne reste aucun processus OneNote actif. Le cas échéant, tuez ce processus pour qu’il n’empêche pas le redémarrage de OneNote (sinon il faut redémarrer le PC).</p>
+</body>
+</html>
